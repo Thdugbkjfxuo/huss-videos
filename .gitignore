@@ -1,0 +1,10 @@
+node_modules/
+bl/*/
+ov_*/
+vo/*.wav
+ep/*
+!ep/.keep
+logs/*.log
+out_bl/.tmp*
+vref/
+music/
