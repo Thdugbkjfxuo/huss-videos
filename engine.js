@@ -955,9 +955,10 @@ function getActor(a, shotIdx, slot) {
 // crowd builder
 function makeCrowd(n, seed, act, face, extra = {}) {
   const r = rng(seed);
-  const kinds = ['man', 'woman', 'boy', 'girl', 'kid', 'grandma', 'grandpa', 'man', 'woman'];
+  const kinds = extra.k ? [extra.k] : ['man', 'woman', 'boy', 'girl', 'kid', 'grandma', 'grandpa', 'man', 'woman'];
+  const ex = { ...extra }; delete ex.k;
   const arr = [];
-  for (let i = 0; i < n; i++) { const c = makeCharacter({ k: pick(kinds, r) }, extra); arr.push(c); }
+  for (let i = 0; i < n; i++) { const c = makeCharacter({ k: pick(kinds, r) }, ex); arr.push(c); }
   return arr;
 }
 
@@ -981,7 +982,7 @@ for (const S of SHOTS) {
   const crowdTok = P.actors.find((a) => a.who === 'crowd');
   S.crowd = [];
   if (crowdTok) {
-    const extra = crowdTok.hair ? { hair: crowdTok.hair } : {};
+    const extra = { ...(crowdTok.hair ? { hair: crowdTok.hair } : {}), ...(crowdTok.kind ? { k: crowdTok.kind } : {}), ...(crowdTok.c ? { c: crowdTok.c } : {}), ...(crowdTok.tc ? { tc: crowdTok.tc } : {}) };
     const cr = makeCrowd(P.cam === 'aerial' ? 24 : 14, 900 + S.i * 7, crowdTok.act, crowdTok.face, extra);
     const r = rng(77 + S.i);
     cr.forEach((c, i) => { const row = Math.floor(i / 6); const x = ((i % 6) - 2.5) * 2.4 + (r() - 0.5) * 0.8 + (row % 2) * 1.2; const z = -3.5 - row * 2.6 - r() * 0.6; S.crowd.push({ c, a: { act: crowdTok.act, face: crowdTok.face || 'happy' }, x: P.cam === 'aerial' ? x * 1.6 : x, z: P.cam === 'aerial' ? z * 1.6 + 6 : z, ry: (r() - 0.5) * 0.4, phase: r() * 6 }); });
