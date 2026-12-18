@@ -38,8 +38,10 @@ def tts_batch(texts):
     if jobs:
         json.dump(jobs, open(f'vo/jobs_{EP}.json', 'w'))
         subprocess.run(['python3', 'f5.py', f'vo/jobs_{EP}.json'], check=True)
+CLIPRE = re.compile(r'^\{clip:([^}]+)\}\s*(.*)$')
 def tts(text, voice=None):
-    return read_wav(vpath(text))
+    m = CLIPRE.match(text)
+    return read_wav(m.group(1)) if m else read_wav(vpath(text))
 
 
 def trim(x, thr=0.012):
@@ -48,7 +50,7 @@ def trim(x, thr=0.012):
 
 
 # ---------- voice ----------
-tts_batch([l[0] for l in ST['lines']])
+tts_batch([l[0] for l in ST['lines'] if not l[0].startswith('{clip:')])
 from faster_whisper import WhisperModel
 WM = WhisperModel('small.en', device='cpu', compute_type='int8')
 segs = []
@@ -65,6 +67,16 @@ words, shots_out = [], []
 for li, (st, x, say, shots) in enumerate(segs):
     voice[int(st * SR): int(st * SR) + len(x)] += x
     dur = len(x) / SR
+    cm = CLIPRE.match(say)
+    if cm:
+        say = cm.group(2)
+        words.append({'w': say.strip('.!'), 's': round(st + 0.02, 3), 'e': round(st + dur, 3), 'line': li})
+        s0 = 0.0 if li == 0 else st - 0.06
+        s1 = (segs[li + 1][0] - 0.06) if li + 1 < len(segs) else TOTAL
+        n = len(shots)
+        for k, sh in enumerate(shots):
+            shots_out.append({'s': round(s0 + (s1 - s0) * k / n, 3), 'e': round(s0 + (s1 - s0) * (k + 1) / n, 3), 'spec': sh, 'line': li})
+        continue
     toks = say.split()
     wts = [max(2, len(re.sub(r"[^A-Za-z0-9]", '', w))) + 1.6 + (3.2 if re.search(r'[,.?!]$', w) else 0) for w in toks]
     tot = sum(wts); c = 0.03
