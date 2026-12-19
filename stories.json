@@ -7191,7 +7191,7 @@
    ],
    [
     "Every night, while the whole town goes out partying, Grandma goes to the park. Alone. And shoots hoops.",
-    "wide @party crowd:dance:happy +confetti sunset",
+    "full @party crowd:dance:happy +confetti sunset",
     "full @park gma:dribble:deadpan prop=hoop night"
    ],
    [
