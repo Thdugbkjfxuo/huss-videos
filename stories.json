@@ -7282,5 +7282,191 @@
     "med @park H:laugh:happy gma:dribble:happy night"
    ]
   ]
+ },
+ {
+  "title": "Three Hundred View Jail",
+  "voice": "clone",
+  "town": {
+   "name": "LOWVIEW",
+   "trees": "palm",
+   "ground": "grass",
+   "sky": "day",
+   "mount": 1,
+   "land": "tower",
+   "pal": "city"
+  },
+  "cast": {
+   "H": {
+    "k": "boy",
+    "n": "OTTO",
+    "skin": "b",
+    "hair": "messy",
+    "hc": "#5a3a22",
+    "top": "hoodie",
+    "tc": "#3a7bd5",
+    "pc": "#2a2a30"
+   },
+   "R": {
+    "k": "man",
+    "n": "RICO",
+    "skin": "d",
+    "hair": "slick",
+    "hc": "#111111",
+    "top": "suit",
+    "tc": "#e8c25a",
+    "pc": "#1b1b1f",
+    "acc": "shades",
+    "ac": "#111111"
+   },
+   "mom": {
+    "k": "mom",
+    "skin": "b"
+   },
+   "mrs": {
+    "k": "grandma"
+   },
+   "pet": {
+    "k": "dog",
+    "c": "#e0c08a"
+   }
+  },
+  "lines": [
+   [
+    "In this town, everybody is stuck in three hundred view jail.",
+    "aerial @plaza crowd:walk:sad sign=300_VIEWS",
+    "full @jail man:shake:sad prop=bars sign=300_VIEW_JAIL"
+   ],
+   [
+    "Every video you post gets exactly three hundred views. Not one more. Not one less.",
+    "close @house woman:type:deadpan prop=laptop pop=300",
+    "med @street man:shrug:sad hold=phone pop=300 +q"
+   ],
+   [
+    "Except me.",
+    "close @bedroom H:stare:deadpan hold=phone"
+   ],
+   [
+    "I have had five views. My entire life.",
+    "med @bedroom H:sit:sad prop=laptop pop=5",
+    "close @bedroom H:cry:sad +tears"
+   ],
+   [
+    "{clip:vo/xq/garbage.wav} ABSOLUTE GARBAGE|EMBARRASSING",
+    "close @bedroom H:stare:shock +shake"
+   ],
+   [
+    "My name is Otto. I know who the five are. Mom. Grandma. My dog. Me, on my old phone.",
+    "med @house mom:wave:happy mrs:wave:happy",
+    "full @house pet:sit:happy H:wave:happy hold=phone"
+   ],
+   [
+    "And number five. Nobody knows. Every single video, five seconds after I post it. One view.",
+    "close @bedroom H:stare:worried hold=phone pop=5 +q",
+    "wide @street night +q"
+   ],
+   [
+    "Then there is Rico. Rico lives in the mansion on the hill. Rico is the richest man in town.",
+    "wide @mansion R:pose:cool +money",
+    "close @mansion R:wink:smug pop=RICH +coins"
+   ],
+   [
+    "Rich people do not get three hundred views. Rich people average millions.",
+    "full @mansion R:flex:smug pop=2.4M +money",
+    "med @mansion R:laugh:smug hold=phone +coins"
+   ],
+   [
+    "Rico says he found the key. The key to getting out of view jail.",
+    "close @mansion R:point:cool sign=THE_KEY +sparkle",
+    "med @plaza R:talk:smug prop=podium sign=THE_KEY"
+   ],
+   [
+    "He sells it for nine hundred ninety nine dollars. Everybody bought it. Even Grandma.",
+    "full @plaza crowd:cheer:happy +money",
+    "med @house mrs:give:happy hold=card"
+   ],
+   [
+    "Everybody still got three hundred views.",
+    "close @house mrs:stare:deadpan pop=300",
+    "wide @plaza crowd:cry:sad +rain"
+   ],
+   [
+    "So I made a plan. If I cannot buy the key, I will steal it.",
+    "med @bedroom H:point:angry",
+    "close @bedroom H:pose:cool +sparkle"
+   ],
+   [
+    "That night, while Rico threw a party, I snuck up to the mansion.",
+    "wide @party crowd:dance:happy night +confetti",
+    "full @mansion H:walk:scared night"
+   ],
+   [
+    "I climbed the wall. I crawled past the guards. I found his room. His computer was on.",
+    "full @mansion H:climb:scared night",
+    "med @office cop:sleep:sleepy +zzz night",
+    "close @office H:stare:shock prop=laptop night"
+   ],
+   [
+    "And on the screen were my videos. All of them.",
+    "close @office H:stare:shock prop=tv +!",
+    "med @office H:point:shock prop=laptop night"
+   ],
+   [
+    "{clip:vo/xq/what.wav} WHAT?!",
+    "close @office H:stare:shock +shake +flash"
+   ],
+   [
+    "Every video I ever made. Downloaded five seconds after I posted. Rico was my fifth view.",
+    "full @office H:point:shock prop=laptop pop=5",
+    "close @mansion R:wink:smug night"
+   ],
+   [
+    "He reposts my videos with his face on them. Two point four million views. Each.",
+    "med @mansion R:talk:smug hold=phone pop=2.4M +money",
+    "close @office H:cry:angry +tears night"
+   ],
+   [
+    "That is the key. Rich people do not escape view jail. They find somebody with five views. Because nobody checks.",
+    "wide @plaza crowd:walk:deadpan",
+    "close @mansion R:laugh:smug +coins",
+    "med @street man:shrug:deadpan hold=phone"
+   ],
+   [
+    "{clip:vo/xq/getmad.wav} PUT ALL THE THINGS TO WORK|BEFORE I GET MAD",
+    "close @bedroom H:type:angry prop=laptop +fire"
+   ],
+   [
+    "So I posted the truth. Every receipt. Side by side.",
+    "full @bedroom H:type:angry prop=laptop +shake",
+    "close @bedroom H:point:cool sign=RECEIPTS"
+   ],
+   [
+    "Rico woke up to five views. His mom, his dog, his butler, himself, and me.",
+    "close @mansion R:stare:shock pop=5 +!",
+    "med @mansion R:cry:sad +tears"
+   ],
+   [
+    "{clip:vo/xq/fired.wav} YOU'RE ALMOST|ABOUT TO GET FIRED|SO BE CAREFUL",
+    "med @jail R:shake:sad prop=bars sign=5_VIEW_JAIL"
+   ],
+   [
+    "Rico lives in five view jail now. Rich people are not used to it.",
+    "wide @jail R:sit:sad prop=bars",
+    "close @jail R:cry:sad +tears"
+   ],
+   [
+    "And me? I finally made it out of five view jail.",
+    "close @bedroom H:stare:worried hold=phone"
+   ],
+   [
+    "Three hundred views. Exactly. Mom says I am famous now.",
+    "full @house mom:cheer:happy H:pose:cool pop=300 +confetti",
+    "close @house H:wink:cool"
+   ],
+   [
+    "Every video Rico posts, five seconds later, he gets one view. Me.",
+    "close @bedroom H:wink:smug hold=phone pop=1",
+    "med @jail R:stare:shock hold=phone +!"
+   ]
+  ]
  }
 ]
