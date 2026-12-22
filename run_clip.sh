@@ -23,6 +23,7 @@ for r,i in enumerate(ids):
     for k in range(8 if f else 0): sh.paste(Image.open(f[int((len(f)-1)*k/7)]).convert('RGB').resize((200,356)),(k*200,r*356))
 sh.save(c+'/check.jpg',quality=88); print('look at',c+'/check.jpg'); sys.exit(1 if bad else 0)
 P
+echo "$CLIP" > "$C/ret/CLIP"
 rm -f "$ROOT"/result.enc.*
 tar -C "$C/ret" -cf - . | openssl enc -aes-256-cbc -pbkdf2 -pass env:HUSS_KEY | split -b 45m - "$ROOT/result.enc."
 ls -la "$ROOT"/result.enc.*; echo WORKER_DONE
